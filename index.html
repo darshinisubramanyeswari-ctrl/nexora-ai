@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101c">
+<title>NEXORA AI — Intelligence Reimagined</title>
+<style>
+:root{--bg:#10101c;--panel:#171727;--card:#1d1c30;--text:#f5f3ff;--muted:#a09db8;--line:#302e49;--accent:#a18cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,textarea{font:inherit}
+.app{min-height:100vh;display:flex}
+.sidebar{width:245px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);padding:23px 15px;display:flex;flex-direction:column}
+.logo{font-size:22px;font-weight:800;letter-spacing:1px;padding:7px 9px 28px}.logo span{color:var(--accent)}
+.newchat{width:100%;border:0;border-radius:12px;padding:13px;background:linear-gradient(120deg,#7664ec,#a16eff);color:white;font-weight:700;cursor:pointer;margin-bottom:25px}
+.label{font-size:10px;letter-spacing:1.6px;color:#85819f;padding:8px 10px}
+.nav{width:100%;display:flex;gap:12px;align-items:center;padding:12px 11px;margin:3px 0;border:0;border-radius:10px;background:transparent;color:#b9b5ce;text-align:left;cursor:pointer}
+.nav:hover,.nav.active{background:#2b2743;color:#d6ccff}
+.bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.main{min-width:0;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{height:67px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 27px}
+.model{font-size:13px;color:#c6c1dc}.model b{color:var(--accent)}
+.pill{font-size:10px;padding:7px 10px;border-radius:20px;background:#20372f;color:#8ce0bd}
+.content{width:min(900px,100%);margin:0 auto;padding:35px 24px;flex:1}
+.welcome{text-align:center;margin:25px 0 35px}
+.orb{width:78px;height:78px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 35% 30%,#d4c8ff,#8567f4 45%,#34245f);box-shadow:0 0 55px #8065ff55}
+h1{font-size:clamp(29px,5vw,44px);letter-spacing:-1.5px;margin:0}
+.gradient{background:linear-gradient(90deg,#b7a5ff,#69d9dc);background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px;line-height:1.7;margin-top:13px}
+.composer{max-width:820px;margin:0 auto;background:var(--card);border:1px solid #45405f;border-radius:18px;padding:14px 15px;box-shadow:0 12px 35px #0003}
+.composer:focus-within{border-color:#9b88ff}
+textarea{width:100%;min-height:54px;max-height:150px;resize:vertical;background:transparent;border:0;outline:0;color:white;font-size:14px}
+textarea::placeholder{color:#8d89a5}
+.composer-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid #393650;border-radius:9px;background:#29273e;color:#c9c4df;padding:8px 10px;font-size:11px;cursor:pointer}
+.send{width:39px;height:38px;border:0;border-radius:11px;background:linear-gradient(120deg,#806bfa,#a16eff);color:white;font-size:20px;cursor:pointer}
+.section{display:flex;justify-content:space-between;align-items:center;margin:35px 0 14px}
+.section h2{font-size:13px;margin:0}.section span{font-size:10px;color:#89859f;letter-spacing:1px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.card{min-height:122px;padding:16px 13px;background:linear-gradient(145deg,#201f34,#181827);border:1px solid var(--line);border-radius:15px;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#9380f4}
+.icon{font-size:22px;color:#b6a5ff;margin-bottom:14px}
+.card h3{font-size:12px;margin:0 0 7px}.card p{font-size:10px;color:var(--muted);line-height:1.5;margin:0}
+.suggestions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:22px}
+.suggestion{border:1px solid var(--line);background:#1d1c30;color:#c6c1da;border-radius:30px;padding:9px 13px;font-size:11px;cursor:pointer}
+.chat{max-width:820px;margin:25px auto 0;display:none}
+.message{display:flex;gap:10px;margin:15px 0;align-items:flex-start}
+.message.user{justify-content:flex-end}
+.bubble{max-width:82%;padding:13px 16px;border-radius:14px;background:#201f34;border:1px solid var(--line);font-size:13px;line-height:1.7;white-space:pre-wrap}
+.user .bubble{background:#37305b}
+.notice{color:#88849d;text-align:center;font-size:10px;margin:12px 0}
+.footer{text-align:center;color:#77738d;font-size:10px;padding:15px}
+@media(max-width:850px){.sidebar{width:205px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.sidebar{width:62px;padding:15px 6px}.logo{font-size:0;padding:6px 4px 25px}.logo:after{content:"✦";font-size:25px;color:#b6a5ff}.newchat{font-size:0;padding:12px 3px}.newchat:after{content:"＋";font-size:20px}.label,.nav-text,.bottom-text{display:none}.nav{justify-content:center;padding:13px 2px;font-size:18px}.topbar{height:58px;padding:0 13px}.content{padding:27px 13px}.welcome{margin:22px 0 28px}.cards{gap:8px}.card{padding:13px 10px;min-height:115px}.composer{padding:12px}.chip{padding:7px 8px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">NEXORA <span>AI</span></div>
+  <button class="newchat" onclick="newChat()">＋ <span class="nav-text">New conversation</span></button>
+  <div class="label">WORKSPACE</div>
+  <button class="nav active" onclick="goHome(this)"><span>⌂</span><span class="nav-text">Home</span></button>
+  <button class="nav" onclick="openTool('AI Chat',this)"><span>✦</span><span class="nav-text">AI Chat</span></button>
+  <button class="nav" onclick="openTool('Image Creator',this)"><span>▧</span><span class="nav-text">Image Creator</span></button>
+  <button class="nav" onclick="openTool('Video Studio',this)"><span>▷</span><span class="nav-text">Video Studio</span></button>
+  <button class="nav" onclick="openTool('Voice Assistant',this)"><span>◉</span><span class="nav-text">Voice Assistant</span></button>
+  <button class="nav" onclick="openTool('Document AI',this)"><span>▤</span><span class="nav-text">Document AI</span></button>
+  <button class="nav" onclick="openTool('Web Search',this)"><span>⌕</span><span class="nav-text">Web Search</span></button>
+  <div class="bottom">
+    <button class="nav" onclick="toggleTheme()"><span>◐</span><span class="nav-text">Appearance</span></button>
+    <div class="nav"><span>◉</span><span class="nav-text">Personal workspace</span></div>
+  </div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="model" id="pageTitle">Your intelligent workspace</div><span class="pill">● PREVIEW</span></header>
+  <section class="content">
+    <div class="welcome" id="welcome">
+      <div class="orb">✦</div>
+      <h1>Think beyond.<br><span class="gradient">Create with NEXORA.</span></h1>
+      <p class="sub">A new space for ideas, discovery and creation.<br>What would you like to explore today?</p>
+    </div>
+    <div class="composer">
+      <textarea id="prompt" rows="2" placeholder="Ask anything. Imagine everything..."></textarea>
+      <div class="composer-foot">
+        <div class="chips">
+          <button class="chip" onclick="openTool('Image Creator')">＋ Image</button>
+          <button class="chip" onclick="openTool('Document AI')">▤ Files</button>
+          <button class="chip" onclick="openTool('Voice Assistant')">◉ Voice</button>
+        </div>
+        <button class="send" onclick="sendMessage()" aria-label="Send message">↑</button>
+      </div>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div id="explore">
+      <div class="section"><h2>Explore capabilities</h2><span>YOUR AI TOOLKIT</span></div>
+      <div class="cards">
+        <div class="card" onclick="openTool('AI Chat')"><div class="icon">✦</div><h3>AI Chat</h3><p>Think, ask and discover</p></div>
+        <div class="card" onclick="openTool('Image Creator')"><div class="icon">▧</div><h3>Image Creator</h3><p>Bring ideas to life</p></div>
+        <div class="card" onclick="openTool('Video Studio')"><div class="icon">▷</div><h3>Video Studio</h3><p>Explore video creation</p></div>
+        <div class="card" onclick="openTool('Voice Assistant')"><div class="icon">◉</div><h3>Voice Assistant</h3><p>Talk with your AI</p></div>
+        <div class="card" onclick="openTool('Document AI')"><div class="icon">▤</div><h3>Document AI</h3><p>Understand documents</p></div>
+        <div class="card" onclick="openTool('Web Search')"><div class="icon">⌕</div><h3>Web Search</h3><p>Explore information online</p></div>
+        <div class="card" onclick="openTool('Coding Assistant')"><div class="icon">⌘</div><h3>Coding Assistant</h3><p>Build with code</p></div>
+        <div class="card" onclick="openTool('Smart Workspace')"><div class="icon">◇</div><h3>Smart Workspace</h3><p>Your connected AI space</p></div>
+      </div>
+      <div class="suggestions">
+        <button class="suggestion" onclick="useSuggestion('Help me plan a creative project')">✧ Plan a project</button>
+        <button class="suggestion" onclick="useSuggestion('Explain a difficult topic simply')">◎ Learn something</button>
+        <button class="suggestion" onclick="useSuggestion('Give me ideas for a new business')">↗ Explore ideas</button>
+      </div>
+    </div>
+    <p class="notice">NEXORA AI preview. AI services are not connected yet.</p>
+  </section>
+  <footer class="footer">NEXORA AI · Intelligence, Reimagined.</footer>
+</main>
+</div>
+<script>
+const promptBox=document.getElementById('prompt');
+const chat=document.getElementById('chat');
+const welcome=document.getElementById('welcome');
+const explore=document.getElementById('explore');
+function setActive(button){document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));if(button)button.classList.add('active')}
+function goHome(button){setActive(button);document.getElementById('pageTitle').textContent='Your intelligent workspace';welcome.style.display='block';explore.style.display='block';chat.style.display='none'}
+function openTool(name,button){
+ if(button)setActive(button);
+ document.getElementById('pageTitle').textContent=name;
+ welcome.style.display='none';explore.style.display='none';chat.style.display='block';
+ chat.innerHTML='<div class="message"><div class="bubble"><b>'+name+'</b><br>This section is part of the NEXORA AI preview. Its AI service will be connected in a later development step.</div></div>';
+}
+function newChat(){chat.innerHTML='';chat.style.display='none';welcome.style.display='block';explore.style.display='block';promptBox.value='';document.getElementById('pageTitle').textContent='New conversation';}
+function addMessage(text,kind){const row=document.createElement('div');row.className='message '+kind;const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.appendChild(bubble);chat.appendChild(row)}
+function sendMessage(){
+ const text=promptBox.value.trim();if(!text)return;
+ welcome.style.display='none';explore.style.display='none';chat.style.display='block';
+ addMessage(text,'user');addMessage('Your message is shown in this preview. Connect a secure AI backend to receive real AI answers.','');
+ promptBox.value='';
+}
+function useSuggestion(text){promptBox.value=text;promptBox.focus()}
+function toggleTheme(){alert('Light theme will be added in a future update.')}
+promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
+</script>
+</body>
+</html>
