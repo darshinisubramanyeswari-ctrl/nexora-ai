@@ -99,6 +99,66 @@ textarea::placeholder{color:#8d89a5}
     padding: 12px;
   }
 }
+/* NEXORA AI - FINAL COMPOSER FIX */
+
+.composer {
+  position: fixed !important;
+  bottom: 16px !important;
+  left: calc(250px + (100% - 250px) / 2) !important;
+  transform: translateX(-50%);
+  width: min(820px, calc(100% - 290px)) !important;
+  max-width: 820px !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  background: #171525 !important;
+  border: 1px solid #45405f;
+  border-radius: 18px;
+  z-index: 9999;
+  box-sizing: border-box;
+}
+
+.composer textarea {
+  width: 100% !important;
+  min-height: 90px !important;
+  max-height: 180px !important;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.composer-foot {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chat {
+  padding-bottom: 190px !important;
+}
+
+@media (max-width: 600px) {
+  .composer {
+    left: calc(62px + (100% - 62px) / 2) !important;
+    width: calc(100% - 78px) !important;
+    bottom: 10px !important;
+    padding: 12px !important;
+  }
+
+  .composer textarea {
+    min-height: 75px !important;
+  }
+
+  .chat {
+    padding-bottom: 180px !important;
+  }
+}
 </style>
 </head>
 <body>
