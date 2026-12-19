@@ -56,6 +56,49 @@ textarea::placeholder{color:#8d89a5}
 @media(max-width:600px){.sidebar{width:62px;padding:15px 6px}.logo{font-size:0;padding:6px 4px 25px}.logo:after{content:"✦";font-size:25px;color:#b6a5ff}.newchat{font-size:0;padding:12px 3px}.newchat:after{content:"＋";font-size:20px}.label,.nav-text,.bottom-text{display:none}.nav{justify-content:center;padding:13px 2px;font-size:18px}.topbar{height:58px;padding:0 13px}.content{padding:27px 13px}.welcome{margin:22px 0 28px}.cards{gap:8px}.card{padding:13px 10px;min-height:115px}.composer{padding:12px}.chip{padding:7px 8px}}
 .content{display:flex;flex-direction:column}
 .composer{margin-top:auto}
+/* NEXORA AI - Composer Layout Fix */
+.composer {
+  width: min(820px, calc(100% - 32px));
+  max-width: 820px;
+  padding: 18px;
+  margin: 0 auto;
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 110px;
+  max-height: 220px;
+  resize: vertical;
+}
+
+.composer-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 38px;
+}
+
+.send {
+  align-self: flex-end;
+}
+
+@media (max-width: 600px) {
+  .composer {
+    width: calc(100% - 20px);
+    padding: 12px;
+  }
+}
 </style>
 </head>
 <body>
