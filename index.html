@@ -172,6 +172,27 @@ textarea::placeholder{color:#8d89a5}
   font-size: 14px !important;
   box-sizing: border-box !important;
 }
+/* FINAL MOBILE FIX */
+@media (max-width: 600px) {
+  .composer {
+    position: fixed !important;
+    left: 12px !important;
+    bottom: 12px !important;
+    transform: none !important;
+    width: calc(100% - 24px) !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .composer textarea {
+    width: 100% !important;
+    min-height: 75px !important;
+  }
+
+  .chat {
+    padding-bottom: 180px !important;
+  }
+}
 </style>
 </head>
 <body>
